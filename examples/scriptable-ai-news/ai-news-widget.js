@@ -24,8 +24,8 @@
 // ============================================================================
 
 // --- User Configuration ---
-const USERNAME = "kkato";
-const DEVICE_NAME = "KKiP17";
+const USERNAME = "user";        // ユーザー名を任意に設定（CUI風表示用）
+const DEVICE_NAME = "iPhone";   // デバイス名を任意に設定（CUI風表示用）
 const THEME_COLOR = new Color("#00FF41"); // Terminal Green
 const WARN_COLOR = new Color("#FFB000");  // Amber for Cached/Guard status
 const BG_COLOR = new Color("#000000");
