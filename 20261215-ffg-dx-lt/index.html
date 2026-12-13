@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI時代の情報収集術 2026 実践編 | 2026-12-15 FFG DX推進本部 社内LT会</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1a2436;
+      --text: #f3f6fb;
+      --muted: #9fb0c8;
+      --accent: #22d3ee;
+      --accent-2: #a78bfa;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      user-select: none;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 30;
+    }
+
+    .deck-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-seg {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .timer-seg .lbl {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .timer-seg .val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .timer-seg.over .val { color: var(--danger); }
+    .timer-seg.warn .val { color: var(--warn); }
+
+    .ctrl-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(34, 211, 238, 0.15);
+      border-color: var(--accent);
+    }
+
+    /* Stage */
+    .stage {
+      position: fixed;
+      top: 56px;
+      bottom: 132px;
+      left: 0; right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 48px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      height: 100%;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .slide.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .kicker {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(32px, 4.4vw, 56px);
+      line-height: 1.22;
+      font-weight: 800;
+    }
+
+    h1 .sub {
+      display: block;
+      margin-top: 14px;
+      font-size: clamp(18px, 2.2vw, 28px);
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    h2 {
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .lead {
+      font-size: clamp(18px, 2vw, 24px);
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .muted { color: var(--muted); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    .card p, .card li {
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .card ul { padding-left: 18px; }
+
+    .step-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .step-num {
+      flex: 0 0 auto;
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #071018;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+    }
+
+    .step-item .title { font-weight: 700; font-size: 17px; margin-bottom: 4px; }
+    .step-item .desc { font-size: 14px; color: var(--muted); line-height: 1.45; }
+
+    .prompt-box {
+      background: #080c14;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      border-radius: 14px;
+      padding: 20px 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 20px;
+      color: var(--ok);
+      line-height: 1.5;
+    }
+
+    .media-frame {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .media-frame img {
+      max-height: 330px;
+      max-width: 100%;
+      border-radius: 10px;
+      object-fit: contain;
+      cursor: zoom-in;
+      border: 1px solid var(--border);
+    }
+
+    .media-frame .cap {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    a.ext-link {
+      color: var(--accent);
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    /* Teleprompter */
+    .prompter {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: 132px;
+      background: rgba(8, 12, 20, 0.95);
+      border-top: 1px solid var(--border);
+      padding: 12px 32px 16px;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .prompter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .prompter-text {
+      font-size: 17px;
+      line-height: 1.55;
+      color: #e6edf7;
+      overflow-y: auto;
+      max-height: 86px;
+      padding-right: 8px;
+    }
+
+    .prompter-text .spoken { color: var(--muted); }
+    .prompter-text .current {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    body.hide-prompter .prompter { display: none; }
+    body.hide-prompter .stage { bottom: 16px; }
+
+    /* Progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 56px; left: 0; right: 0;
+      height: 3px;
+      background: rgba(255,255,255,0.06);
+      z-index: 29;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+    }
+
+    /* Settings Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      gap: 12px;
+    }
+
+    .modal input[type="number"] {
+      width: 90px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="deck-meta">
+      <span class="badge">2026-12-15 FFG DX推進本部LT</span>
+      <span id="slideCounter">1 / 8</span>
+      <span class="muted">←/→ 移動 ・ Space 再生/一時停止 ・ P プロンプター ・ Z 拡大</span>
+    </div>
+    <div class="timer-box">
+      <div class="timer-seg" id="segElapsed">
+        <span class="lbl">ELAPSED</span>
+        <span class="val" id="tElapsed">00:00</span>
+      </div>
+      <div class="timer-seg" id="segTarget">
+        <span class="lbl">TARGET</span>
+        <span class="val" id="tTarget">00:30</span>
+      </div>
+      <div class="timer-seg" id="segLimit">
+        <span class="lbl">LIMIT</span>
+        <span class="val" id="tLimit">05:00</span>
+      </div>
+      <button class="ctrl-btn" id="btnToggleTimer" title="再生/一時停止 (Space)">▶ 開始</button>
+      <button class="ctrl-btn" id="btnResetTimer" title="リセット">↺</button>
+      <button class="ctrl-btn" id="btnSettings" title="持ち時間設定">⚙ 時間</button>
+    </div>
+  </div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="stage" id="stage">
+    <!-- Slide 1: Title -->
+    <section class="slide active" data-base-sec="25" data-script="2026年ラストの社内LT会、ありがとうございます！今日は『AI時代の情報収集術 2026 実践編』として、AIに頼んでコピペするだけで自分専用ウィジェットを作る流れをお見せします。">
+      <div class="kicker">2026年 振り返り × 業務に1点活きる実践LT</div>
+      <h1>
+        AI時代の情報収集術 2026 実践編
+        <span class="sub">―― AIに頼んでコピペ！自分専用ウィジェットを作ってみよう</span>
+      </h1>
+      <p class="muted">2026-12-15 FFG DX推進本部 社内LT会（5分枠）</p>
+    </section>
+
+    <!-- Slide 2: Minimal Self-Intro -->
+    <section class="slide" data-base-sec="25" data-script="社内の皆さんなので自己紹介はサクッと！加藤恭平です。金融機関でエンジニアをやりつつ、今年は社外LTや個人開発・情報収集の工夫もいろいろ試してきました。">
+      <div class="kicker">SELF INTRO（社内向けミニマム版）</div>
+      <h2>加藤 恭平（Kyouhei Kato）</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Profile</h3>
+          <ul>
+            <li>北海道出身 → 2001年〜エンジニア（5回転職）</li>
+            <li>2020年 福岡移住 / FFG DX推進本部</li>
+            <li>好きなお酒と、シンプルな仕組みづくり</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2026年ラストLTの狙い</h3>
+          <p>ゆるく1年を振り返りつつ、<strong>「明日の業務や日常に1点だけ活かせる工夫」</strong>を1つ持ち帰ってもらいます！</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Recap of Previous LT -->
+    <section class="slide" data-base-sec="45" data-script="前回のLTでは『AIトークンを燃やさず、iOSのScriptableとRSSで情報ウィジェットを作ろう』という話をしました。これが意外とウケて、その場で試してくれた人や、社内SNSに投稿してWさんが真似してくれたんです！だから今日は実践編として、AIニュース以外の設定方法を教えちゃいます。">
+      <div class="kicker">RECAP &amp; TODAY'S GOAL</div>
+      <h2>前回LTが大好評だった件 → 今日は「AIニュース以外」を実践！</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>前回のあらすじ</h3>
+          <ul>
+            <li>AIエージェント比較からの「そのAIトークン、本当に必要？」</li>
+            <li>iOS <strong>Scriptable</strong> でサクッと情報ウィジェット化</li>
+            <li>意外とウケて、その場で実践してくれた人も！</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>社内での広がり＆今日のテーマ</h3>
+          <ul>
+            <li>社内SNSに投稿 → <strong>Wさんが真似してくれた！</strong></li>
+            <li>今日は実践編：<strong>AIニュース以外のテーマ</strong>を作る手順を公開</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Step 1 App Download -->
+    <section class="slide" data-base-sec="35" data-script="まずはiPhoneやiPadにScriptableを入れます。App Storeから無料でインストールできます。画面のQRコードかリンクからどうぞ。">
+      <div class="kicker">STEP 1 / 5</div>
+      <h2>Scriptable アプリをダウンロード</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>iOS / iPadOS 向けスクリプトアプリ</h3>
+          <p style="margin-bottom: 14px;">JavaScriptでiOSウィジェットを自作できる定番アプリです。まずはここからインストール！</p>
+          <p><a class="ext-link" href="https://apps.apple.com/jp/app/scriptable/id1405459188" target="_blank" rel="noopener">https://apps.apple.com/jp/app/scriptable/id1405459188</a></p>
+        </div>
+        <div class="media-frame">
+          <img src="../assets/ai-info-curation/qrcode_scriptable_apps.apple.com.png" alt="Scriptable App Store QRコード" />
+          <div class="cap">クリックまたは [Z] で拡大（App Store リンク）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Step 2-3 Prompt & Interaction -->
+    <section class="slide" data-base-sec="65" data-script="次にカスタムプロンプトを開いてコピペし、収集したいテーマを『経済ニュース』などに変更します。ベースソースも含めてAIに投げ込むと、AIの方から取得元の確認、デザインの確認、機能の確認とやり取りが始まります。それに答えると自分専用のScriptableコードが出力されるのでコピーします。">
+      <div class="kicker">STEP 2 &amp; 3 / 5</div>
+      <h2>カスタムプロンプトをAIに投げて、対話で仕上げる</h2>
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-num">①</div>
+          <div>
+            <div class="title">カスタムプロンプトを開く＆テーマ変更</div>
+            <div class="desc">配布テキストを開き、収集したいテーマ（例：経済ニュース・料理など）を指定。</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">②</div>
+          <div>
+            <div class="title">ソースと一緒にAIへ送信</div>
+            <div class="desc">コピペでAIに投入（既存のウィジェットソースと合わせて一括で渡す形もアリ）。</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">③</div>
+          <div>
+            <div class="title">AIと3つの確認をやり取り</div>
+            <div class="desc"><strong>取得元</strong>・<strong>デザイン</strong>・<strong>機能</strong>の確認に答えて自分仕様に調整。</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">④</div>
+          <div>
+            <div class="title">出力コードをコピー</div>
+            <div class="desc">AIが生成した自分専用のScriptable用JavaScriptコードを丸ごとコピー！</div>
+          </div>
+        </div>
+      </div>
+      <div class="prompt-box">例：「経済ニュース対応にして」 → 取得元・デザイン・機能をAIと確認してコード生成</div>
+    </section>
+
+    <!-- Slide 6: Step 4 Scriptable & iOS Widget -->
+    <section class="slide" data-base-sec="55" data-script="コピーしたコードをScriptableに貼り付けて、わかりやすい名前を付けます。あとはiOSのホーム画面を長押ししてウィジェット作成画面を開き、作ったScriptを選ぶだけ！これでホーム画面に自分専用ウィジェットが完成します。">
+      <div class="kicker">STEP 4 / 5</div>
+      <h2>Scriptableに貼って、iOSウィジェットに配置</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>作成〜配置の3アクション</h3>
+          <ul>
+            <li>Scriptableで新規スクリプト作成 → コードを貼り付け</li>
+            <li>わかりやすい名前を付ける（例：<code>経済ニュース</code>）</li>
+            <li>iOSホーム画面を長押し → ウィジェット追加 → Scriptを選択</li>
+          </ul>
+          <p class="muted" style="margin-top: 14px; font-size: 14px;">※ まだウィジェットを使っていない人も、まずは1つ置くと一気に便利になります！</p>
+        </div>
+        <div class="card">
+          <h3>ポイント</h3>
+          <p>ゼロからコードを書かなくても、<strong>「AIに頼んで → 貼って → 選ぶ」</strong>だけで日常のチェックや業務のインプットがホーム画面に並びます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Real Examples (Economy & Cooking) -->
+    <section class="slide" data-base-sec="45" data-script="実際に『経済ニュース』と『料理』のウィジェットを作ってみたのがこちらです。テーマが変わると情報も雰囲気もガラッと変わります。仕事用の経済・マーケット系から、休日の料理・趣味系まで自由に作れます。">
+      <div class="kicker">DEMO SCREENSHOTS</div>
+      <h2>実際に作った実例：「経済」と「料理」ウィジェット</h2>
+      <div class="grid-2">
+        <div class="media-frame">
+          <img src="../assets/ai-info-curation/customizer-widget-screenshot1.png" alt="経済ウィジェット スクリーンショット" />
+          <div class="cap">実例1：経済ニュース系ウィジェット</div>
+        </div>
+        <div class="media-frame">
+          <img src="../assets/ai-info-curation/customizer-widget-screenshot2.png" alt="料理ウィジェット スクリーンショット" />
+          <div class="cap">実例2：料理・レシピ系ウィジェット</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8: Wrap-up & QR Download -->
+    <section class="slide" data-base-sec="35" data-script="プロンプトとコードはQRコードからすぐ開けます。2026年ラストLT、まずは自分の好きなテーマで1つウィジェットを作ってみてください！今年もありがとうございました、良いお年を！">
+      <div class="kicker">WRAP UP &amp; DOWNLOAD</div>
+      <h2>まずは1つ、自分専用ウィジェットを作ってみよう！</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>カスタムプロンプト配布</h3>
+          <p style="margin-bottom: 12px;">右のQRコード（または下記URL）からプロンプトを開いて、ぜひ試してみてください。</p>
+          <p><a class="ext-link" href="https://k-kyouhei.github.io/talks/examples/scriptable-ai-news/scriptable-customizer-prompt.txt" target="_blank" rel="noopener">scriptable-customizer-prompt.txt</a></p>
+          <p class="muted" style="margin-top: 14px;">2026年もありがとうございました！良いお年を！</p>
+        </div>
+        <div class="media-frame">
+          <img src="../examples/scriptable-ai-news/qrcode_k-kyouhei.github.prompt.png" alt="カスタムプロンプト QRコード" />
+          <div class="cap">クリックまたは [Z] で拡大（プロンプトDL）</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Teleprompter -->
+  <aside class="prompter" id="prompter">
+    <div class="prompter-head">
