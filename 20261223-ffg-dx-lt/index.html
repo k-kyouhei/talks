@@ -49,7 +49,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 15px;
+      font-size: 16px;
       color: var(--muted);
     }
 
@@ -60,7 +60,7 @@
       color: var(--accent);
       border: 1px solid rgba(34, 211, 238, 0.35);
       font-weight: 700;
-      font-size: 13px;
+      font-size: 14px;
       letter-spacing: 0.03em;
     }
 
@@ -121,17 +121,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 48px;
+      padding: 20px 44px;
     }
 
     .slide {
       display: none;
       width: 100%;
-      max-width: 1160px;
+      max-width: 1180px;
       height: 100%;
       flex-direction: column;
       justify-content: center;
-      gap: 22px;
+      gap: 20px;
       animation: fadeIn 0.22s ease;
     }
 
@@ -143,39 +143,61 @@
     }
 
     .kicker {
-      font-size: 17px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--accent);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
 
     h1 {
-      font-size: clamp(34px, 4.5vw, 58px);
-      line-height: 1.24;
+      font-size: clamp(32px, 4.1vw, 52px);
+      line-height: 1.22;
       font-weight: 800;
     }
 
     h1 .sub {
       display: block;
-      margin-top: 16px;
-      font-size: clamp(20px, 2.4vw, 30px);
+      margin-top: 14px;
+      font-size: clamp(21px, 2.3vw, 29px);
       font-weight: 600;
       color: var(--muted);
     }
 
     h2 {
-      font-size: clamp(26px, 3.1vw, 40px);
+      font-size: clamp(26px, 3vw, 38px);
       line-height: 1.25;
       font-weight: 800;
     }
 
-    .lead {
-      font-size: clamp(20px, 2.2vw, 26px);
-      line-height: 1.6;
-      color: var(--text);
+    .muted { color: var(--muted); font-size: 20px; }
+
+    .grid-title {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 32px;
+      align-items: center;
+      height: 100%;
     }
 
-    .muted { color: var(--muted); font-size: 18px; }
+    .phone-shot {
+      height: 100%;
+      max-height: calc(100vh - 224px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-shot img {
+      max-height: 100%;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 20px;
+      cursor: zoom-in;
+      border: 2px solid var(--border);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+    }
 
     .grid-2 {
       display: grid;
@@ -188,30 +210,45 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
-      align-items: center;
+      align-items: stretch;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 24px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .card h3 {
-      font-size: 22px;
-      margin-bottom: 12px;
+      font-size: 25px;
+      margin-bottom: 14px;
       color: var(--accent);
     }
 
     .card p, .card li {
-      font-size: 20px;
-      line-height: 1.6;
+      font-size: 23px;
+      line-height: 1.55;
       color: var(--text);
     }
 
-    .card ul { padding-left: 22px; }
-    .card li + li { margin-top: 6px; }
+    .card ul { padding-left: 26px; }
+    .card li + li { margin-top: 10px; }
+
+    .callout-note {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.45;
+    }
 
     .step-list {
       display: grid;
@@ -237,28 +274,28 @@
 
     .step-num {
       flex: 0 0 auto;
-      width: 36px; height: 36px;
+      width: 40px; height: 40px;
       border-radius: 10px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #071018;
       font-weight: 900;
       display: grid;
       place-items: center;
-      font-size: 17px;
+      font-size: 20px;
     }
 
-    .step-item .title { font-weight: 700; font-size: 20px; line-height: 1.35; }
-    .step-item .desc { font-size: 18px; color: var(--muted); line-height: 1.55; }
+    .step-item .title { font-weight: 700; font-size: 22px; line-height: 1.3; }
+    .step-item .desc { font-size: 21px; color: var(--muted); line-height: 1.5; }
 
     .prompt-box {
       background: #080c14;
       border: 1px solid rgba(34, 211, 238, 0.45);
       border-radius: 14px;
-      padding: 18px 22px;
+      padding: 18px 24px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 20px;
+      font-size: 22px;
       color: var(--ok);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     .media-frame {
@@ -270,11 +307,11 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
     }
 
     .media-frame img {
-      max-height: 300px;
+      max-height: 310px;
       max-width: 100%;
       border-radius: 10px;
       object-fit: contain;
@@ -283,7 +320,7 @@
     }
 
     .media-frame .cap {
-      font-size: 17px;
+      font-size: 19px;
       color: var(--muted);
       text-align: center;
       line-height: 1.45;
@@ -293,14 +330,14 @@
       color: var(--accent);
       text-decoration: underline;
       word-break: break-all;
-      font-size: 18px;
+      font-size: 20px;
     }
 
     code {
       background: rgba(255,255,255,0.08);
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 6px;
-      font-size: 18px;
+      font-size: 20px;
       color: var(--accent);
     }
 
@@ -376,6 +413,7 @@
     .lightbox img {
       max-width: 92vw;
       max-height: 90vh;
+      object-fit: contain;
       border-radius: 12px;
       box-shadow: 0 20px 60px rgba(0,0,0,0.7);
     }
@@ -437,7 +475,7 @@
     <div class="deck-meta">
       <span class="badge">2026-12-23 FFG DX推進本部LT</span>
       <span id="slideCounter">1 / 8</span>
-      <span class="muted" style="font-size:14px;">←/→ 移動 ・ Space 再生/一時停止 ・ P プロンプター ・ Z 拡大</span>
+      <span class="muted" style="font-size:15px;">←/→ 移動 ・ Space 再生/一時停止 ・ P プロンプター ・ Z 拡大</span>
     </div>
     <div class="timer-box">
       <div class="timer-seg" id="segElapsed">
@@ -461,17 +499,24 @@
   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
 
   <main class="stage" id="stage">
-    <!-- 1: Title -->
+    <!-- 1: Title + Vertical iPhone Screenshot -->
     <section class="slide active" data-base-sec="25" data-script="2026年ラストの社内LT会、ありがとうございます！今日は『AI時代の情報収集術 2026 実践編』として、AIに頼んでコピペするだけで自分専用ウィジェットを作る流れをお見せします。">
-      <div class="kicker">2026年 振り返り × 業務に1点活きる実践LT</div>
-      <h1>
-        AI時代の情報収集術 2026 実践編
-        <span class="sub">―― AIに頼んでコピペ！自分専用ウィジェットを作ってみよう</span>
-      </h1>
-      <p class="muted">2026-12-23 FFG DX推進本部 社内LT会（5分枠）</p>
+      <div class="grid-title">
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="kicker">2026年 振り返り × 業務に1点活きる実践LT</div>
+          <h1>
+            AI時代の情報収集術 2026 実践編
+            <span class="sub">―― AIに頼んでコピペ！自分専用ウィジェットを作ってみよう</span>
+          </h1>
+          <p class="muted">2026-12-23 FFG DX推進本部 社内LT会（5分枠）</p>
+        </div>
+        <div class="phone-shot">
+          <img src="../assets/ai-info-curation/widget-screenshot.png" alt="AIニュース用 Scriptable ウィジェット" />
+        </div>
+      </div>
     </section>
 
-    <!-- 2: Minimal Self-Intro -->
+    <!-- 2: Minimal Self-Intro + iPhone Ready Callout -->
     <section class="slide" data-base-sec="25" data-script="社内の皆さんなので自己紹介はサクッと！加藤恭平です。金融機関でエンジニアをやりつつ、今年は社外LTや個人開発・情報収集の工夫もいろいろ試してきました。">
       <div class="kicker">SELF INTRO（社内向けミニマム版）</div>
       <h2>加藤 恭平（Kyouhei Kato）</h2>
@@ -487,6 +532,7 @@
         <div class="card">
           <h3>2026年ラストLTの狙い</h3>
           <p>ゆるく1年を振り返りつつ、<strong>「明日の業務や日常に1点だけ活かせる工夫」</strong>を1つ持ち帰ってもらいます！</p>
+          <div class="callout-note">📱 試してみたい方は、今のうちに iPhone の準備をどうぞ！</div>
         </div>
       </div>
     </section>
@@ -521,7 +567,7 @@
       <div class="grid-2">
         <div class="card">
           <h3>iOS / iPadOS 向けスクリプトアプリ</h3>
-          <p style="margin-bottom: 14px;">JavaScriptでiOSウィジェットを自作できる定番アプリです。まずはここからインストール！</p>
+          <p style="margin-bottom: 16px;">JavaScriptでiOSウィジェットを自作できる定番アプリです。まずはここからインストール！</p>
           <p><a class="ext-link" href="https://apps.apple.com/jp/app/scriptable/id1405459188" target="_blank" rel="noopener">https://apps.apple.com/jp/app/scriptable/id1405459188</a></p>
         </div>
         <div class="media-frame">
@@ -806,11 +852,16 @@
         updateUI();
       });
 
-      document.querySelectorAll('.media-frame img').forEach(img => {
+      function openLightboxForImg(img) {
+        if (!img) return;
+        lightboxImg.src = img.getAttribute('src') || img.currentSrc || img.src;
+        lightbox.classList.add('open');
+      }
+
+      document.querySelectorAll('.media-frame img, .phone-shot img').forEach(img => {
         img.addEventListener('click', (e) => {
           e.stopPropagation();
-          lightboxImg.src = img.currentSrc || img.src;
-          lightbox.classList.add('open');
+          openLightboxForImg(img);
         });
       });
 
@@ -819,11 +870,8 @@
           lightbox.classList.remove('open');
           return;
         }
-        const activeImg = slides[currentIndex]?.querySelector('.media-frame img');
-        if (activeImg) {
-          lightboxImg.src = activeImg.currentSrc || activeImg.src;
-          lightbox.classList.add('open');
-        }
+        const activeImg = slides[currentIndex]?.querySelector('.media-frame img, .phone-shot img');
+        openLightboxForImg(activeImg);
       }
 
       lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
@@ -846,6 +894,7 @@
         } else if (e.key === 'p' || e.key === 'P') {
           document.body.classList.toggle('hide-prompter');
         } else if (e.key === 'z' || e.key === 'Z') {
+          e.preventDefault();
           toggleLightboxActiveSlide();
         } else if (e.key === 'Escape') {
           lightbox.classList.remove('open');

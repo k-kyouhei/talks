@@ -3,17 +3,24 @@
 【集めたいテーマ】
 （例：経済ニュース、プロ野球の最新ニュース、料理・レシピ、トレンドの美容・コスメ記事 など）
 
+【URL生成・検証のルール（厳守）】
+- ブログやメディアの直接RSSパス（/feed、/rss.xml 等）を推測・創作して埋め込まないこと。
+- 確実な公式RSSが提示できない場合や、独自ドメインの配信が不安定な場合は、GoogleニュースのRSS検索（`https://news.google.com/rss/search?...`）を優先採用すること。
+- Googleニュース検索URLは日本語・空白・OR条件を必ずURLエンコード（`encodeURIComponent` 相当）し、`location:jp` のような不安定な独自指定は避けること。期間指定（`when:1d` 等）は記事が枯渇しやすいので、初期案では外すか緩めること。
+- 検索結果のRSSを使う場合は、`excludeTitle` を `"Google ニュース"` に合わせ、取得失敗時（HTTP 400以上・空文字・XML/JSON不一致）に原因を `console.log` で切り分けられる実装にすること。
+- 提示するURL候補には、ブラウザで開いて確認すべき理由（更新頻度・空振りリスク）を添えること。
+
 【進め方のお願い】
 いきなりコードを書かず、まずは以下の3点について提案と確認をしてください。
 
-1. **情報源の提案**：上記テーマの最新記事が取得できる、APIキー不要の公開RSSまたは公開データのURL候補（2〜3個）
+1. **情報源の提案**：上記テーマの最新記事が取得できる、APIキー不要の公開RSSまたはGoogleニュースRSS検索URL候補（2〜3個。各候補に「ブラウザ確認用URL」と「記事が途切れにくい理由」を記載）
 2. **デザインの提案**：テーマに合った見た目・雰囲気の案（現在の「黒いハッカー風・コマンドプロンプト表示」は廃止し、テーマに合う配色・フォント・スッキリした見出しデザインにしてください。ただし、フッターの「ニュースソース名」と「更新時刻（タイムスタンプ）」は残してください）
 3. **通信節約モードの採用確認**：以下の2つの便利機能をデフォルトでONにするか、不要にするか私に確認してください。
    - 電池残量が少ない時（20%以下）は通信を控えて前回データを表示する機能
    - Wi-Fi接続時だけ通信し、モバイル通信時は通信を控える機能
 
 私が上記の1〜3に回答してOKを出したら、完成版のコードを出力してください。
-（複数ソースの切り替え機能や、ウィジェットのサイズ別表示調整、エラー時のキャッシュ表示機能はそのまま残してください）
+（複数ソースの切り替え機能や、ウィジェットのサイズ別表示調整、エラー時のキャッシュ表示・ログ出力機能はそのまま残してください）
 
 ---
 // ============================================================================
@@ -53,13 +60,18 @@ const LOW_BATTERY_THRESHOLD = 0.20; // 20%以下で通信抑制（充電中は�
 const REQUEST_TIMEOUT_SEC = 10;     // タイムアウト秒数
 const DEBUG_PARAM = "";             // アプリ内テスト用パラメータ（例: "wifi,rr:zenn_trend,qiita_ai"）
 
+// --- URL Builder Helpers ---
+function googleNewsRssUrl(query) {
+  return `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=ja&gl=JP&ceid=JP:ja`;
+}
+
 // --- Data Sources Definition ---
 const SOURCES = {
   google: {
     label: "google",
     type: "rss",
-    url: "https://news.google.com/rss/search?q=AI+人工知能+location:jp+when:1d&hl=ja&gl=JP&ceid=JP:ja",
-    siteUrl: "https://news.google.com/search?q=AI+人工知能+location:jp+when:1d&hl=ja&gl=JP&ceid=JP:ja",
+    url: googleNewsRssUrl("AI 人工知能")
+    siteUrl: "https://news.google.com/search?q=AI%20%E4%BA%BA%E5%B7%A5%E7%9F%A5%E8%83%A5&hl=ja&gl=JP&ceid=JP:ja",
     excludeTitle: "Google ニュース"
   },
   zenn_trend: {
